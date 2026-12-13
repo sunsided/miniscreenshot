@@ -38,11 +38,11 @@ a compile error.
 | Feature | wgpu | |
 |---------|------|-|
 | `wgpu-28` | 28 | |
-| `wgpu-29` | 29 | default |
-| `wgpu-30` | 30 | |
+| `wgpu-29` | 29 | |
+| `wgpu-30` | 30 | default |
 
 ```toml
-miniscreenshot-wgpu = { version = "0.3", default-features = false, features = ["wgpu-30"] }
+miniscreenshot-wgpu = { version = "0.3", default-features = false, features = ["wgpu-29"] }
 ```
 
 On the `wgpu-30` track, `WgpuCaptureError` has an extra `MapRangeFailed`

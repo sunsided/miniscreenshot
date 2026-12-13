@@ -26,8 +26,8 @@ shot.save("screenshot.png").unwrap();
 Vello renders on the GPU, so readback goes through a `wgpu` texture. `capture`
 delegates to
 [`miniscreenshot-wgpu`](https://crates.io/crates/miniscreenshot-wgpu) and
-supports the same texture formats. This crate uses the `wgpu-29` track, which
-is the wgpu version vello 0.9 is built on. `VelloCapture` wraps device, queue,
+supports the same texture formats. This crate uses the `wgpu-30` track, which
+is the wgpu version vello 0.12 is built on. `VelloCapture` wraps device, queue,
 and texture and implements the `Capture` trait.
 
 ## Example

@@ -12,7 +12,7 @@ categories = ["multimedia::images", "graphics"]
 readme = "README.md"
 
 [features]
-default = ["wgpu-29"]
+default = ["wgpu-30"]
 wgpu-28 = ["dep:wgpu_28"]
 wgpu-29 = ["dep:wgpu_29"]
 wgpu-30 = ["dep:wgpu_30"]
@@ -24,7 +24,7 @@ wgpu_29 = { package = "wgpu", version = "29", optional = true }
 wgpu_30 = { package = "wgpu", version = "30", optional = true }
 
 [dev-dependencies]
-pollster = "0.4"
+pollster = "1.0"
 
 [package.metadata.docs.rs]
-features = ["wgpu-29"]
+features = ["wgpu-30"]

@@ -12,7 +12,7 @@ always agree on the version.
 
 ```toml
 [dependencies]
-miniscreenshot-skia = "0.3"
+miniscreenshot-skia = "0.4"
 ```
 
 ```rust

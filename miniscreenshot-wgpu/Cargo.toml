@@ -1,6 +1,6 @@
 [package]
 name = "miniscreenshot-wgpu"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 rust-version.workspace = true
 description = "wgpu screenshot helper for the miniscreenshot ecosystem. Re-exports wgpu."
@@ -18,7 +18,7 @@ wgpu-29 = ["dep:wgpu_29"]
 wgpu-30 = ["dep:wgpu_30"]
 
 [dependencies]
-miniscreenshot = { version = "0.3", path = "../miniscreenshot" }
+miniscreenshot = { version = "0.4", path = "../miniscreenshot" }
 wgpu_28 = { package = "wgpu", version = "28", optional = true }
 wgpu_29 = { package = "wgpu", version = "29", optional = true }
 wgpu_30 = { package = "wgpu", version = "30", optional = true }

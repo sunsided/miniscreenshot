@@ -10,7 +10,7 @@ X11 system screenshots (`XGetImage` with an MIT-SHM fast path) for the
 
 ```toml
 [dependencies]
-miniscreenshot-x11 = "0.3"
+miniscreenshot-x11 = "0.4"
 ```
 
 ```rust

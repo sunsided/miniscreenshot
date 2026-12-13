@@ -45,7 +45,7 @@ applications or the entire desktop.
 
 ```toml
 [dependencies]
-miniscreenshot = "0.3"
+miniscreenshot = "0.4"
 ```
 
 ```rust
@@ -72,7 +72,7 @@ let pgm_bytes: Vec<u8> = shot.encode_pgm();   // grayscale
 
 ```toml
 [dependencies]
-miniscreenshot-desktop = "0.3"
+miniscreenshot-desktop = "0.4"
 ```
 
 ```rust
@@ -88,7 +88,7 @@ The `take()` function auto-selects the best backend: Wayland → X11 → Portal.
 
 ```toml
 [dependencies]
-miniscreenshot-softbuffer = "0.3"
+miniscreenshot-softbuffer = "0.4"
 ```
 
 ```rust
@@ -108,7 +108,7 @@ version, avoiding dependency conflicts.
 
 ```toml
 [dependencies]
-miniscreenshot-softbuffer = { version = "0.3", features = ["winit"] }
+miniscreenshot-softbuffer = { version = "0.4", features = ["winit"] }
 ```
 
 ```rust
@@ -128,7 +128,7 @@ See the `softbuffer_winit_scene_screenshot` example for a complete demo.
 
 ```toml
 [dependencies]
-miniscreenshot-wgpu = "0.3"
+miniscreenshot-wgpu = "0.4"
 ```
 
 ```rust
@@ -150,7 +150,7 @@ shot.save("screenshot.png").unwrap();
 
 ```toml
 [dependencies]
-miniscreenshot-wayland = "0.3"
+miniscreenshot-wayland = "0.4"
 ```
 
 ```rust
@@ -177,7 +177,7 @@ let shots = cap.capture_all().expect("capture all");
 
 ```toml
 [dependencies]
-miniscreenshot-x11 = "0.3"
+miniscreenshot-x11 = "0.4"
 ```
 
 ```rust
@@ -202,7 +202,7 @@ let shots = cap.capture_all().expect("capture all");
 
 ```toml
 [dependencies]
-miniscreenshot-portal = "0.3"
+miniscreenshot-portal = "0.4"
 ```
 
 Blocking usage (default):
@@ -219,7 +219,7 @@ Async usage:
 
 ```toml
 [dependencies]
-miniscreenshot-portal = { version = "0.3", default-features = false, features = ["tokio"] }
+miniscreenshot-portal = { version = "0.4", default-features = false, features = ["tokio"] }
 ```
 
 ```rust
@@ -245,7 +245,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ```toml
 [dependencies]
-miniscreenshot-mcp = "0.3"
+miniscreenshot-mcp = "0.4"
 ```
 
 Embed it in your running game or editor so a coding agent can inspect the live
@@ -367,7 +367,7 @@ as you iterate — pass a `path` when you also want the capture saved to disk.
 
 ```toml
 [dependencies]
-miniscreenshot-minifb = "0.3"
+miniscreenshot-minifb = "0.4"
 ```
 
 ```rust
@@ -476,7 +476,7 @@ where C::Error: std::fmt::Debug
 
 ```toml
 # Winit (for softbuffer + winit integration)
-miniscreenshot-softbuffer = { version = "0.3", features = ["winit"] }
+miniscreenshot-softbuffer = { version = "0.4", features = ["winit"] }
 ```
 
 ### Portal features
@@ -486,13 +486,13 @@ a runtime (`tokio` or `async-io`) automatically enables the async API surface.
 
 ```toml
 # Default: tokio runtime + blocking API + async API
-miniscreenshot-portal = "0.3"
+miniscreenshot-portal = "0.4"
 
 # Async-only with tokio (no blocking convenience methods)
-miniscreenshot-portal = { version = "0.3", default-features = false, features = ["tokio"] }
+miniscreenshot-portal = { version = "0.4", default-features = false, features = ["tokio"] }
 
 # Async-only with async-io
-miniscreenshot-portal = { version = "0.3", default-features = false, features = ["async-io"] }
+miniscreenshot-portal = { version = "0.4", default-features = false, features = ["async-io"] }
 ```
 
 The `tokio` and `async-io` runtime features are mutually exclusive. The

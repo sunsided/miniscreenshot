@@ -11,7 +11,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! miniscreenshot-vello = "0.3"
+//! miniscreenshot-vello = "0.4"
 //! ```
 //!
 //! Then access the re-exported crate:

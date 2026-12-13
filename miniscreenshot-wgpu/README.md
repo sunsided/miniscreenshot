@@ -12,7 +12,7 @@ the version.
 
 ```toml
 [dependencies]
-miniscreenshot-wgpu = "0.3"
+miniscreenshot-wgpu = "0.4"
 ```
 
 ```rust
@@ -42,7 +42,7 @@ a compile error.
 | `wgpu-30` | 30 | default |
 
 ```toml
-miniscreenshot-wgpu = { version = "0.3", default-features = false, features = ["wgpu-29"] }
+miniscreenshot-wgpu = { version = "0.4", default-features = false, features = ["wgpu-29"] }
 ```
 
 On the `wgpu-30` track, `WgpuCaptureError` has an extra `MapRangeFailed`

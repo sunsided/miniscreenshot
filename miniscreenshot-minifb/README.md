@@ -12,7 +12,7 @@ quick prototyping windows.
 
 ```toml
 [dependencies]
-miniscreenshot-minifb = "0.3"
+miniscreenshot-minifb = "0.4"
 ```
 
 ```rust

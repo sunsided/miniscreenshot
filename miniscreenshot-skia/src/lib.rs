@@ -7,7 +7,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! miniscreenshot-skia = "0.3"
+//! miniscreenshot-skia = "0.4"
 //! ```
 //!
 //! Then access the re-exported crate:

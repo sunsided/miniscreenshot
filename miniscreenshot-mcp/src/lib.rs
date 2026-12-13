@@ -35,7 +35,7 @@ use rmcp::{
     transport::streamable_http_server::{
         session::local::LocalSessionManager, StreamableHttpServerConfig, StreamableHttpService,
     },
-    ErrorData as McpError, RoleServer, ServerHandler,
+    ErrorData as McpError, ServerHandler,
 };
 use serde::Deserialize;
 use thiserror::Error;
@@ -321,10 +321,10 @@ async fn build_response(
         format!("Captured {width}x{height}; returned inline (not saved to disk).")
     };
 
-    let mut content = vec![Content::text(text)];
+    let mut content = vec![ContentBlock::text(text)];
     if let Some(png) = inline_png {
         let b64 = base64::Engine::encode(&base64::engine::general_purpose::STANDARD, &png);
-        content.push(Content::image(b64, "image/png"));
+        content.push(ContentBlock::image(b64, "image/png"));
     }
     Ok(CallToolResult::success(content))
 }
@@ -334,7 +334,7 @@ async fn bind_and_serve<S>(
     service_factory: impl Fn() -> Result<S, std::io::Error> + Send + Sync + 'static,
 ) -> Result<ServeHandle, ServerError>
 where
-    S: rmcp::Service<RoleServer> + Send + 'static,
+    S: ServerHandler + Send + 'static,
 {
     let addr = config.socket_addr();
     let listener = tokio::net::TcpListener::bind(addr)
@@ -424,8 +424,8 @@ where
     C: Capture + Send + 'static,
     C::Error: Display,
 {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> InitializeResult {
+        InitializeResult::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new(
                 self.config.server_name.clone(),
                 self.config.server_version.clone(),
@@ -536,8 +536,8 @@ where
     C: CaptureAsync + Send + 'static,
     C::Error: Display,
 {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> InitializeResult {
+        InitializeResult::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new(
                 self.config.server_name.clone(),
                 self.config.server_version.clone(),

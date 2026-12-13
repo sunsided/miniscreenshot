@@ -1,6 +1,6 @@
 [package]
 name = "miniscreenshot-x11"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 rust-version.workspace = true
 description = "X11 (XGetImage / MIT-SHM) screenshot helper for the miniscreenshot ecosystem."
@@ -12,7 +12,7 @@ categories = ["multimedia::images", "graphics"]
 readme = "README.md"
 
 [dependencies]
-miniscreenshot = { version = "0.3", path = "../miniscreenshot" }
+miniscreenshot = { version = "0.4", path = "../miniscreenshot" }
 # Pure-Rust X11 client; enable `allow-unsafe-code` so the optional SHM path
 # can mmap the shared segment. `shm` exposes the MIT-SHM extension protocol.
 x11rb = { version = "0.14", features = ["shm", "allow-unsafe-code"] }

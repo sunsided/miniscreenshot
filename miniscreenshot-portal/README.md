@@ -12,7 +12,7 @@ sandboxes.
 
 ```toml
 [dependencies]
-miniscreenshot-portal = "0.3"
+miniscreenshot-portal = "0.4"
 ```
 
 Blocking (default):
@@ -29,7 +29,7 @@ Async:
 
 ```toml
 [dependencies]
-miniscreenshot-portal = { version = "0.3", default-features = false, features = ["tokio"] }
+miniscreenshot-portal = { version = "0.4", default-features = false, features = ["tokio"] }
 ```
 
 ```rust
@@ -50,13 +50,13 @@ Enabling a runtime (`tokio` or `async-io`) automatically enables the async API.
 
 ```toml
 # Default: tokio runtime + blocking API + async API
-miniscreenshot-portal = "0.3"
+miniscreenshot-portal = "0.4"
 
 # Async-only with tokio (no blocking convenience methods)
-miniscreenshot-portal = { version = "0.3", default-features = false, features = ["tokio"] }
+miniscreenshot-portal = { version = "0.4", default-features = false, features = ["tokio"] }
 
 # Async-only with async-io
-miniscreenshot-portal = { version = "0.3", default-features = false, features = ["async-io"] }
+miniscreenshot-portal = { version = "0.4", default-features = false, features = ["async-io"] }
 ```
 
 The `tokio` and `async-io` runtime features are mutually exclusive. The

@@ -12,7 +12,7 @@ versions.
 
 ```toml
 [dependencies]
-miniscreenshot-vello = "0.3"
+miniscreenshot-vello = "0.4"
 ```
 
 ```rust

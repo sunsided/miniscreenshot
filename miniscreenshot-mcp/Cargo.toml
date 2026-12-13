@@ -1,6 +1,6 @@
 [package]
 name = "miniscreenshot-mcp"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 rust-version.workspace = true
 description = "MCP server exposing miniscreenshot Capture over streamable HTTP."
@@ -12,7 +12,7 @@ categories = ["multimedia::images", "graphics"]
 readme = "README.md"
 
 [dependencies]
-miniscreenshot = { version = "0.3", path = "../miniscreenshot" }
+miniscreenshot = { version = "0.4", path = "../miniscreenshot" }
 
 rmcp = { version = "3.12", default-features = false, features = [
     "server",
@@ -29,9 +29,9 @@ thiserror = "2"
 base64 = "0.23"
 
 [dev-dependencies]
-miniscreenshot-desktop = { version = "0.3", path = "../miniscreenshot-desktop" }
-miniscreenshot-portal = { version = "0.3", path = "../miniscreenshot-portal", default-features = false, features = ["tokio"] }
-miniscreenshot-wgpu = { version = "0.3", path = "../miniscreenshot-wgpu" }
+miniscreenshot-desktop = { version = "0.4", path = "../miniscreenshot-desktop" }
+miniscreenshot-portal = { version = "0.4", path = "../miniscreenshot-portal", default-features = false, features = ["tokio"] }
+miniscreenshot-wgpu = { version = "0.4", path = "../miniscreenshot-wgpu" }
 tempfile = "3"
 png = "0.18"
 tracing = "0.1"

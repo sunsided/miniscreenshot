@@ -10,7 +10,7 @@ Wayland system screenshots via `wlr-screencopy-v1` for the
 
 ```toml
 [dependencies]
-miniscreenshot-wayland = "0.3"
+miniscreenshot-wayland = "0.4"
 ```
 
 ```rust

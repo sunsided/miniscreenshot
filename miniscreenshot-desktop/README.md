@@ -11,7 +11,7 @@
 
 ```toml
 [dependencies]
-miniscreenshot-desktop = "0.3"
+miniscreenshot-desktop = "0.4"
 ```
 
 ```rust

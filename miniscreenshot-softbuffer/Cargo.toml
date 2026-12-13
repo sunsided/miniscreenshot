@@ -1,6 +1,6 @@
 [package]
 name = "miniscreenshot-softbuffer"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 rust-version.workspace = true
 description = "softbuffer screenshot helper for the miniscreenshot ecosystem. Re-exports softbuffer."
@@ -12,7 +12,7 @@ categories = ["multimedia::images", "graphics"]
 readme = "README.md"
 
 [dependencies]
-miniscreenshot = { version = "0.3", path = "../miniscreenshot" }
+miniscreenshot = { version = "0.4", path = "../miniscreenshot" }
 softbuffer = "0.4"
 winit = { version = "0.30", optional = true }
 

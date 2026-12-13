@@ -11,7 +11,7 @@ workspace: the `Screenshot` type, PNG / PPM / PGM encoding, and the `Capture` /
 
 ```toml
 [dependencies]
-miniscreenshot = "0.3"
+miniscreenshot = "0.4"
 ```
 
 ```rust

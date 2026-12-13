@@ -12,7 +12,7 @@ at your running game or editor while you develop it.
 
 ```toml
 [dependencies]
-miniscreenshot-mcp = "0.3"
+miniscreenshot-mcp = "0.4"
 ```
 
 ```rust

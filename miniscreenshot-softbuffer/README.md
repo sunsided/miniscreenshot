@@ -12,7 +12,7 @@ that could drift out of version.
 
 ```toml
 [dependencies]
-miniscreenshot-softbuffer = "0.3"
+miniscreenshot-softbuffer = "0.4"
 ```
 
 ```rust
@@ -33,7 +33,7 @@ feature. It re-exports `winit` alongside `softbuffer` at a matching version.
 
 ```toml
 [dependencies]
-miniscreenshot-softbuffer = { version = "0.3", features = ["winit"] }
+miniscreenshot-softbuffer = { version = "0.4", features = ["winit"] }
 ```
 
 ```rust

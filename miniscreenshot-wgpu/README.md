@@ -40,13 +40,18 @@ a compile error.
 | `wgpu-28` | 28 | |
 | `wgpu-29` | 29 | |
 | `wgpu-30` | 30 | default |
+| `wgpu-31` | 31 | |
+
+The default stays on `wgpu-30` because `miniscreenshot-vello` pins `wgpu-30`
+and the tracks are mutually exclusive; the newest `vello` (0.12) only supports
+wgpu 30. Opt into `wgpu-31` with `default-features = false, features = ["wgpu-31"]`.
 
 ```toml
 miniscreenshot-wgpu = { version = "0.4", default-features = false, features = ["wgpu-29"] }
 ```
 
-On the `wgpu-30` track, `WgpuCaptureError` has an extra `MapRangeFailed`
-variant, because wgpu 30 made mapped-range access fallible.
+On the `wgpu-30` and `wgpu-31` tracks, `WgpuCaptureError` has an extra
+`MapRangeFailed` variant, because wgpu 30 made mapped-range access fallible.
 
 ## Serving a live frame: `WgpuFrameTarget`
 

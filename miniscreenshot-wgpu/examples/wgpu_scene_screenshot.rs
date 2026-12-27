@@ -21,24 +21,34 @@ fn fs() -> @location(0) vec4<f32> {
 #[cfg(any(
     all(feature = "wgpu-28", feature = "wgpu-29"),
     all(feature = "wgpu-28", feature = "wgpu-30"),
+    all(feature = "wgpu-28", feature = "wgpu-31"),
     all(feature = "wgpu-29", feature = "wgpu-30"),
+    all(feature = "wgpu-29", feature = "wgpu-31"),
+    all(feature = "wgpu-30", feature = "wgpu-31"),
 ))]
 compile_error!(
-    "features `wgpu-28`, `wgpu-29` and `wgpu-30` are mutually exclusive; enable exactly one"
+    "features `wgpu-28`, `wgpu-29`, `wgpu-30` and `wgpu-31` are mutually exclusive; enable exactly one"
 );
-#[cfg(not(any(feature = "wgpu-28", feature = "wgpu-29", feature = "wgpu-30")))]
-compile_error!("one of `wgpu-28`, `wgpu-29` or `wgpu-30` must be enabled for this example");
+#[cfg(not(any(
+    feature = "wgpu-28",
+    feature = "wgpu-29",
+    feature = "wgpu-30",
+    feature = "wgpu-31"
+)))]
+compile_error!(
+    "one of `wgpu-28`, `wgpu-29`, `wgpu-30` or `wgpu-31` must be enabled for this example"
+);
 
 fn main() {
     #[cfg(feature = "wgpu-28")]
     let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor::default());
-    #[cfg(any(feature = "wgpu-29", feature = "wgpu-30"))]
+    #[cfg(any(feature = "wgpu-29", feature = "wgpu-30", feature = "wgpu-31"))]
     let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
     let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
         power_preference: wgpu::PowerPreference::LowPower,
         force_fallback_adapter: false,
         compatible_surface: None,
-        #[cfg(feature = "wgpu-30")]
+        #[cfg(any(feature = "wgpu-30", feature = "wgpu-31"))]
         apply_limit_buckets: false,
     }))
     .expect("failed to request adapter");
@@ -65,6 +75,9 @@ fn main() {
         format: wgpu::TextureFormat::Rgba8UnormSrgb,
         usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
         view_formats: &[],
+        // wgpu 31 added this field to `TextureDescriptor`.
+        #[cfg(feature = "wgpu-31")]
+        texture_binding_view_dimension: None,
     });
 
     let view = texture.create_view(&wgpu::TextureViewDescriptor::default());

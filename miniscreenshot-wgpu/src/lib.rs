@@ -18,7 +18,12 @@
 //!
 //! - `wgpu-28`
 //! - `wgpu-29`
-//! - `wgpu-30`
+//! - `wgpu-30` (default)
+//! - `wgpu-31`
+//!
+//! The default is `wgpu-30` rather than the newest track because
+//! `miniscreenshot-vello` pins `wgpu-30` and the tracks are mutually
+//! exclusive; opt into `wgpu-31` with `default-features = false`.
 //!
 //! # How it works
 //!
@@ -31,13 +36,23 @@
 #[cfg(any(
     all(feature = "wgpu-28", feature = "wgpu-29"),
     all(feature = "wgpu-28", feature = "wgpu-30"),
+    all(feature = "wgpu-28", feature = "wgpu-31"),
     all(feature = "wgpu-29", feature = "wgpu-30"),
+    all(feature = "wgpu-29", feature = "wgpu-31"),
+    all(feature = "wgpu-30", feature = "wgpu-31"),
 ))]
 compile_error!(
-    "features `wgpu-28`, `wgpu-29` and `wgpu-30` are mutually exclusive; enable exactly one"
+    "features `wgpu-28`, `wgpu-29`, `wgpu-30` and `wgpu-31` are mutually exclusive; enable exactly one"
 );
-#[cfg(not(any(feature = "wgpu-28", feature = "wgpu-29", feature = "wgpu-30")))]
-compile_error!("one of `wgpu-28`, `wgpu-29` or `wgpu-30` must be enabled for miniscreenshot-wgpu");
+#[cfg(not(any(
+    feature = "wgpu-28",
+    feature = "wgpu-29",
+    feature = "wgpu-30",
+    feature = "wgpu-31"
+)))]
+compile_error!(
+    "one of `wgpu-28`, `wgpu-29`, `wgpu-30` or `wgpu-31` must be enabled for miniscreenshot-wgpu"
+);
 
 /// Re-export of the `wgpu` crate.
 ///
@@ -49,6 +64,8 @@ pub use wgpu_28 as wgpu;
 pub use wgpu_29 as wgpu;
 #[cfg(feature = "wgpu-30")]
 pub use wgpu_30 as wgpu;
+#[cfg(feature = "wgpu-31")]
+pub use wgpu_31 as wgpu;
 
 pub use miniscreenshot::{Capture, CaptureError, Screenshot};
 
@@ -70,7 +87,7 @@ pub enum WgpuCaptureError {
     PollFailed(wgpu::PollError),
 
     /// The mapped staging buffer range could not be accessed.
-    #[cfg(feature = "wgpu-30")]
+    #[cfg(any(feature = "wgpu-30", feature = "wgpu-31"))]
     MapRangeFailed(wgpu::MapRangeError),
 }
 
@@ -82,7 +99,7 @@ impl std::fmt::Display for WgpuCaptureError {
             }
             Self::MapFailed(e) => write!(f, "staging buffer map failed: {e}"),
             Self::PollFailed(e) => write!(f, "device poll failed: {e}"),
-            #[cfg(feature = "wgpu-30")]
+            #[cfg(any(feature = "wgpu-30", feature = "wgpu-31"))]
             Self::MapRangeFailed(e) => write!(f, "staging buffer range access failed: {e}"),
         }
     }
@@ -93,7 +110,7 @@ impl std::error::Error for WgpuCaptureError {
         match self {
             Self::MapFailed(e) => Some(e),
             Self::PollFailed(e) => Some(e),
-            #[cfg(feature = "wgpu-30")]
+            #[cfg(any(feature = "wgpu-30", feature = "wgpu-31"))]
             Self::MapRangeFailed(e) => Some(e),
             _ => None,
         }
@@ -118,7 +135,7 @@ impl From<WgpuCaptureError> for CaptureError {
                 format!("device poll failed: {e}"),
             )
             .with_source(WgpuCaptureError::PollFailed(e)),
-            #[cfg(feature = "wgpu-30")]
+            #[cfg(any(feature = "wgpu-30", feature = "wgpu-31"))]
             WgpuCaptureError::MapRangeFailed(e) => CaptureError::new(
                 miniscreenshot::CaptureErrorKind::Backend,
                 format!("staging buffer range access failed: {e}"),
@@ -264,10 +281,10 @@ pub fn capture(
         .map_err(WgpuCaptureError::MapFailed)?;
 
     // Strip row padding and optionally swap BGRA → RGBA.
-    #[cfg(not(feature = "wgpu-30"))]
+    #[cfg(not(any(feature = "wgpu-30", feature = "wgpu-31")))]
     let mapped = buffer_slice.get_mapped_range();
-    // wgpu 30 made range access fallible.
-    #[cfg(feature = "wgpu-30")]
+    // wgpu 30 made range access fallible; wgpu 31 keeps it so.
+    #[cfg(any(feature = "wgpu-30", feature = "wgpu-31"))]
     let mapped = buffer_slice
         .get_mapped_range()
         .map_err(WgpuCaptureError::MapRangeFailed)?;
